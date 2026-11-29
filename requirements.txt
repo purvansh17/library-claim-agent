@@ -1,0 +1,7 @@
+fastapi==0.165.0
+google-genai==2.34.0
+httpx==0.29.0
+opencv-python-headless==4.14.0.94
+pydantic==2.14.4
+python-dotenv==1.2.4
+uvicorn==0.55.0

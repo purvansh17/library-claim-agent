@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Library contents claim</title>
+  <link rel="stylesheet" href="/static/styles.css?v=spine-sizes">
+  <script src="/static/app.js?v=spoken-summary" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Library claim</h1>
+    <label>Market
+      <select id="market"><option value="US">US · USD</option><option value="GB">UK · GBP</option></select>
+    </label>
+    <a id="run-debug" href="/debug" target="_blank" rel="noopener">Run logs</a>
+  </header>
+  <main>
+    <section aria-label="Sweep capture">
+      <div id="camera-settings" class="camera-settings" hidden>
+        <label>Capture
+          <select id="capture-kind">
+            <option value="shelf">Shelf row</option>
+            <option value="objects">Non-book items</option>
+            <option value="floor">Floor</option>
+            <option value="wall">Wall</option>
+          </select>
+        </label>
+        <label>Framing
+          <select id="framing" aria-controls="viewfinder">
+            <option value="wide">Wide (16:9)</option>
+            <option value="full">Full frame</option>
+          </select>
+        </label>
+      </div>
+      <div class="viewfinder" id="viewfinder" data-framing="wide">
+        <video id="camera" autoplay playsinline muted aria-label="Camera preview"></video>
+        <span id="camera-label">Camera off</span>
+      </div>
+      <div class="actions capture-actions">
+        <button id="start">Start sweep</button>
+        <button id="scan" hidden disabled>Scan row</button>
+        <button id="finish" class="secondary" hidden disabled>End sweep</button>
+        <button id="voice-check" class="secondary">Test voice</button>
+      </div>
+      <audio id="voice-player" preload="none" playsinline></audio>
+      <p id="capture-status" class="detail" role="status" hidden></p>
+      <p id="guidance" role="status">Start a sweep, then frame one full shelf row.</p>
+      <p id="summary">Waiting for the first shelf row.</p>
+      <p class="detail" id="audio-status" role="status" hidden></p>
+      <div id="scene-settings" class="scene-settings" hidden>
+        <label id="object-zone">Object zone
+          <input id="zone" type="number" min="1" max="8" value="1" inputmode="numeric">
+        </label>
+        <label>Paper reference
+          <select id="paper">
+            <option value="">None</option>
+            <option value="letter">US Letter</option>
+            <option value="a4">A4</option>
+          </select>
+        </label>
+      </div>
+      <details id="shelf-settings" open>
+        <summary>Shelf settings</summary>
+        <div class="controls">
+          <label>Unit <input id="unit" type="number" min="1" max="20" value="1" inputmode="numeric"></label>
+          <label>Row <input id="row" type="number" min="1" max="30" value="1" inputmode="numeric"></label>
+          <label>Inside width (cm) <input id="width" type="number" min="10" max="600" step="any" inputmode="decimal" placeholder="If known"></label>
+        </div>
+        <p class="detail" id="quality" hidden></p>
+      </details>
+      <details id="shelf-correction">
+        <summary>Correct this row</summary>
+        <form id="correction" class="actions">
+          <label class="command">Type or use keyboard dictation <input id="command" maxlength="240" placeholder="Book two is a first edition"></label>
+          <button id="send" class="secondary" type="submit" disabled>Send</button>
+          <button id="talk" class="secondary" type="button" hidden disabled>Speak</button>
+        </form>
+        <p class="detail" id="voice-input-status" hidden></p>
+      </details>
+      <p class="detail" id="configuration" hidden></p>
+    </section>
+    <section aria-labelledby="inventory-title">
+      <h2 id="inventory-title">Live inventory</h2>
+      <div id="geometry-editor" hidden>
+        <h3 id="geometry-title">Mark corners</h3>
+        <p id="geometry-hint" class="detail" role="status"></p>
+        <div id="geometry-image">
+          <img id="geometry-frame" alt="Saved calibration photo. Tap the reference and surface corners.">
+        </div>
+        <div class="actions">
+          <button id="save-corners" type="button" disabled>Use corners</button>
+          <button id="undo-corner" type="button" class="secondary" disabled>Undo</button>
+          <button id="close-corners" type="button" class="secondary">Close</button>
+        </div>
+      </div>
+      <form id="offer" hidden>
+        <h3 id="offer-title">Save a hand-checked offer</h3>
+        <p class="detail" id="offer-market"></p>
+        <div class="offer-fields">
+          <label>Offer <select id="offer-kind"></select></label>
+          <label>Amount <input id="offer-amount" type="number" min=".01" step=".01" inputmode="decimal" required></label>
+          <label>Condition <input id="offer-condition" maxlength="60" placeholder="New or Very Good" required></label>
+          <label>Listing URL <input id="offer-url" type="url" required></label>
+        </div>
+        <div class="actions">
+          <button id="save-offer" type="submit">Save offer</button>
+          <button id="close-offer" type="button" class="secondary">Close</button>
+        </div>
+        <p class="detail" id="offer-status" role="status"></p>
+      </form>
+      <div id="inventory"></div>
+      <div id="artifacts" class="actions" hidden>
+        <button id="play-summary" class="secondary" hidden>Play summary</button>
+        <a id="packet" download="claim_packet.json">Download packet</a>
+        <a id="report" target="_blank" rel="noopener">Open report</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
