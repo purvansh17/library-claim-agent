@@ -54,4 +54,4 @@ Updated November 28, 2026. The brief requires one enclosed room, at least 60 boo
 
 ## Submission checklist
 
-The current checklist for the recorded run is in [SUBMISSION_CHECKLIST.md](outputs/cozmo-submission/SUBMISSION_CHECKLIST.md). It links the final packet and evidence, results workbook, architecture note, failure log, source archive and submission draft. The private repository and video exist, while source upload, reviewer access, video sharing and incomplete ground-truth checks still require confirmation.
+The submission materials are maintained separately from the source repository. They include the final packet and evidence, results workbook, architecture note and failure log. Reviewer access, video sharing and incomplete ground-truth checks still require confirmation.
